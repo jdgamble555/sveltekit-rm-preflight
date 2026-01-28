@@ -19,7 +19,9 @@
 				<label for="name" class="block text-sm font-medium text-gray-900">Name</label>
 				<input
 					{...profileForm.fields.name.as('text')}
-					oninput={() => profileForm.validate()}
+					oninput={() => profileForm.validate({
+						preflightOnly: true
+					})}
 					class="aria-invalid:border-red-500 mt-2 block w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-gray-900 placeholder:text-gray-400 shadow-sm outline-none focus:border-gray-900 focus:ring-2 focus:ring-gray-900/10"
 				/>
 				{#each profileForm.fields.name.issues() as issue (issue.message)}
@@ -35,7 +37,9 @@
 
 				<textarea
 					{...profileForm.fields.bio.as('text')}
-					oninput={() => profileForm.validate()}
+					oninput={() => profileForm.validate({
+						preflightOnly: true
+					})}
 					rows="4"
 					placeholder="A short bio about you…"
 					class="aria-invalid:border-red-500 mt-2 block w-full resize-y rounded-xl border border-gray-300 bg-white px-3 py-2 text-gray-900 placeholder:text-gray-400 shadow-sm outline-none focus:border-gray-900 focus:ring-2 focus:ring-gray-900/10"
